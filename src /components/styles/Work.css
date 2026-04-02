@@ -85,6 +85,47 @@
 .work-info > p {
   width: 90%;
 }
+.work-problem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.work-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accentColor);
+  opacity: 0.8;
+}
+.work-tech-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.work-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(194, 164, 255, 0.4);
+  color: var(--accentColor);
+  background: rgba(194, 164, 255, 0.06);
+}
+.work-highlights {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.work-highlights li {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(234, 229, 236, 0.7);
+  line-height: 1.5;
+}
 .work-image {
   display: flex;
   width: 100%;

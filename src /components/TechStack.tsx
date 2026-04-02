@@ -207,6 +207,42 @@ const TechStack = () => {
           <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
         </EffectComposer>
       </Canvas>
+
+      <div className="techstack-grid-section">
+        {[
+          {
+            label: "Frontend",
+            techs: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
+          },
+          {
+            label: "Backend",
+            techs: ["Node.js", "Express.js", "REST APIs", "JWT Auth"],
+          },
+          {
+            label: "Database",
+            techs: ["MongoDB", "PostgreSQL"],
+          },
+          {
+            label: "Blockchain",
+            techs: ["Solidity", "Nervos CKB", "IPFS", "ethers.js"],
+          },
+          {
+            label: "Tools",
+            techs: ["GitHub", "Docker", "Vercel", "AWS"],
+          },
+        ].map((group) => (
+          <div className="techstack-group" key={group.label}>
+            <span className="techstack-group-label">{group.label}</span>
+            <div className="techstack-group-tags">
+              {group.techs.map((t) => (
+                <span className="techstack-tag" key={t}>
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

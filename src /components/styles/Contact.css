@@ -38,6 +38,24 @@ a.contact-social {
 .contact-box h2 > span {
   color: var(--accentColor);
 }
+a.contact-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 22px;
+  border: 1px solid rgba(194, 164, 255, 0.5);
+  color: var(--accentColor);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  transition: background 0.2s, transform 0.2s;
+}
+a.contact-resume-btn:hover {
+  background: rgba(194, 164, 255, 0.08);
+  transform: translateY(-1px);
+  color: var(--accentColor);
+}
 .contact-box h5 {
   font-size: 20px;
   font-weight: 500;

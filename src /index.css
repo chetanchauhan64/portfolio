@@ -94,10 +94,15 @@ body {
 .techstack {
   width: 100%;
   position: relative;
-  height: var(--vh);
+  height: auto;
   margin: auto;
   margin-top: 50px;
   margin-bottom: -100px;
+}
+
+.tech-canvas {
+  width: 100% !important;
+  height: var(--vh) !important;
 }
 
 .techstack h2 {
@@ -119,5 +124,61 @@ body {
 @media screen and (max-width: 900px) {
   .techstack h2 {
     font-size: 40px;
+  }
+}
+
+/* ── Categorized Tech Stack Grid ── */
+.techstack-grid-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  padding: 40px 5% 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.techstack-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 180px;
+}
+
+.techstack-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accentColor);
+  opacity: 0.7;
+}
+
+.techstack-group-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.techstack-tag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid rgba(194, 164, 255, 0.3);
+  color: rgba(234, 229, 236, 0.85);
+  background: rgba(194, 164, 255, 0.05);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.techstack-tag:hover {
+  border-color: rgba(194, 164, 255, 0.6);
+  background: rgba(194, 164, 255, 0.12);
+}
+
+@media screen and (max-width: 768px) {
+  .techstack-grid-section {
+    gap: 24px;
+    padding: 30px 16px 60px;
   }
 }

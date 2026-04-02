@@ -29,6 +29,13 @@
   line-height: 36px;
   letter-spacing: 1px;
 }
+.about-para-2 {
+  font-size: 18px !important;
+  font-weight: 300 !important;
+  line-height: 1.7 !important;
+  margin-top: 16px;
+  color: rgba(234, 229, 236, 0.8);
+}
 
 @media only screen and (min-width: 600px) {
   .about-section {

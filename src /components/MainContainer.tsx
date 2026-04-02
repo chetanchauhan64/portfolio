@@ -8,6 +8,9 @@ import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
+import Achievements from "./Achievements";
+import Experience from "./Experience";
+import WhyHireMe from "./WhyHireMe";
 import setSplitText from "./utils/splitText";
 
 const TechStack = lazy(() => import("./TechStack"));
@@ -48,6 +51,9 @@ const MainContainer = ({ children }: PropsWithChildren) => {
                 <TechStack />
               </Suspense>
             )}
+            <Achievements />
+            <Experience />
+            <WhyHireMe />
             <Contact />
           </div>
         </div>
