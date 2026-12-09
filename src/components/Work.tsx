@@ -100,7 +100,7 @@ const Work = () => {
             flexEl.scrollWidth - containerEl.clientWidth
           );
 
-          if (neededHeight <= window.innerHeight + 1 && scrollDistance > 8) {
+          if (neededHeight <= window.innerHeight + 4 && scrollDistance > 8) {
             shouldPin = true;
           } else {
             sectionEl.classList.add("work-section--stack");
@@ -146,13 +146,26 @@ const Work = () => {
     };
 
     applyWorkLayout(false);
+    const mountRafId = requestAnimationFrame(() => {
+      if (isDisposed || isStRefreshing) return;
+      const changed =
+        Math.abs(containerEl.offsetHeight - lastContainerH) > 1 ||
+        Math.abs(flexEl.scrollWidth - lastFlexScrollW) > 1 ||
+        sectionEl.classList.contains("work-section--stack");
+      if (changed) {
+        applyWorkLayout(false);
+      }
+    });
 
     const scheduleFullSync = (delay = 120) => {
       clearTimeout(layoutTimer);
       layoutTimer = setTimeout(() => {
-        if (!isDisposed && !isStRefreshing) {
-          applyWorkLayout(true);
+        if (isDisposed) return;
+        if (isStRefreshing) {
+          scheduleFullSync(80);
+          return;
         }
+        applyWorkLayout(true);
       }, delay);
     };
 
@@ -231,13 +244,8 @@ const Work = () => {
       }
     };
 
-    const initialFontsLoaded =
-      typeof document.fonts !== "undefined" &&
-      document.fonts.status === "loaded";
     if (typeof document.fonts !== "undefined") {
-      if (!initialFontsLoaded) {
-        document.fonts.ready.then(onFontsLoaded);
-      }
+      document.fonts.ready.then(onFontsLoaded);
       document.fonts.addEventListener("loadingdone", onFontsLoaded);
     }
 
@@ -248,6 +256,7 @@ const Work = () => {
 
     return () => {
       isDisposed = true;
+      cancelAnimationFrame(mountRafId);
       clearTimeout(layoutTimer);
       clearTimeout(upstreamTimer);
       ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
