@@ -1,0 +1,317 @@
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0 auto;
+  padding: clamp(72px, 8vh, 108px) 0 clamp(60px, 7vh, 92px);
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.about-me {
+  width: 100%;
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-heading {
+  margin: 0;
+  font-size: clamp(13px, 1.05vw, 16px);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-weight: 600;
+  color: var(--accentColor);
+}
+
+.about-title {
+  margin: 0;
+  font-size: clamp(26px, 2.3vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #f5f3fa;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-lead {
+  margin: 0;
+  font-size: clamp(15.5px, 1.15vw, 17.5px);
+  font-weight: 400;
+  line-height: 1.58;
+  color: #ece6f4;
+}
+
+.about-paragraph {
+  margin: 0;
+  font-size: clamp(14px, 1vw, 15.5px);
+  font-weight: 300;
+  line-height: 1.62;
+  color: rgba(234, 229, 236, 0.88);
+}
+
+.about-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 4px;
+  opacity: 1;
+}
+
+.about-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-highlight-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #26222e;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.about-highlight-card:hover {
+  border-color: rgba(194, 164, 255, 0.42);
+  background: rgba(194, 164, 255, 0.045);
+  transform: translateY(-2px);
+}
+
+.about-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.about-card-icon-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(194, 164, 255, 0.09);
+  border: 1px solid rgba(194, 164, 255, 0.24);
+  color: var(--accentColor);
+}
+
+.about-card-icon {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.9;
+  display: block;
+}
+
+.about-highlight-card h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: #f3effa;
+}
+
+.about-highlight-card p {
+  margin: 0;
+  font-size: 12.8px;
+  font-weight: 300;
+  line-height: 1.52;
+  color: rgba(234, 229, 236, 0.84);
+}
+
+/* Client-focused About CTA Block */
+.about-cta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.about-availability {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #dcd5ea;
+}
+
+.about-availability-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  flex-shrink: 0;
+}
+
+.about-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-cta-primary,
+.about-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.about-cta-primary {
+  background: var(--accentColor);
+  border: 1px solid var(--accentColor);
+  color: #0b080c;
+}
+
+.about-cta-primary:hover {
+  background: #d3bdff;
+  border-color: #d3bdff;
+  color: #0b080c;
+  transform: translateY(-1px);
+}
+
+.about-cta-secondary {
+  background: rgba(194, 164, 255, 0.08);
+  border: 1px solid rgba(194, 164, 255, 0.38);
+  color: #ede7f8;
+}
+
+.about-cta-secondary:hover {
+  background: rgba(194, 164, 255, 0.16);
+  border-color: var(--accentColor);
+  color: var(--accentColor);
+  transform: translateY(-1px);
+}
+
+.about-cta-primary:focus-visible,
+.about-cta-secondary:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 3px;
+}
+
+/* Desktop: position content on right half with crisp right/top/bottom gutters */
+@media only screen and (min-width: 1025px) {
+  .about-section.section-container {
+    width: min(1240px, calc(100% - 168px));
+    max-width: var(--cMaxWidth);
+    justify-content: flex-end;
+    min-height: var(--vh);
+    height: auto;
+    padding: clamp(112px, 13vh, 148px) 0 clamp(88px, 11vh, 120px);
+  }
+
+  .about-me {
+    width: min(53%, 600px);
+  }
+}
+
+@media only screen and (min-width: 1025px) and (max-height: 760px) {
+  .about-section.section-container {
+    padding: 96px 0 84px;
+  }
+
+  .about-me {
+    gap: 11px;
+  }
+
+  .about-title {
+    font-size: clamp(24px, 2vw, 30px);
+  }
+}
+
+/* Tablet breakpoint (override App.css 500px cap) */
+@media only screen and (max-width: 1024px) {
+  .about-section.section-container {
+    width: min(860px, calc(100% - 110px));
+    max-width: none;
+    padding: 88px 0 64px;
+  }
+
+  .about-me {
+    max-width: none;
+  }
+}
+
+@media only screen and (max-width: 899px) {
+  .about-section.section-container {
+    width: min(860px, calc(100% - 48px));
+  }
+}
+
+/* Mobile breakpoint */
+@media only screen and (max-width: 767px) {
+  .about-section.section-container {
+    width: calc(100% - 28px);
+    padding: 64px 0 84px;
+  }
+
+  .about-cta-row {
+    width: 100%;
+  }
+
+  .about-cta-primary,
+  .about-cta-secondary {
+    min-height: 44px;
+    flex: 1 1 170px;
+    white-space: nowrap;
+  }
+}
+
+@media only screen and (max-width: 599px) {
+  .about-highlights-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .about-highlight-card {
+    padding: 12px 14px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .about-highlight-card:hover,
+  .about-cta-primary:hover,
+  .about-cta-secondary:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-highlight-card,
+  .about-cta-primary,
+  .about-cta-secondary {
+    transition: none;
+  }
+
+  .about-highlight-card:hover,
+  .about-cta-primary:hover,
+  .about-cta-secondary:hover {
+    transform: none;
+  }
+}

@@ -1,4 +1,20 @@
-# Logs
+# Dependencies
+node_modules
+
+# Build outputs and TypeScript incremental caches
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Local environment files and private keys
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Logs and tool caches
 logs
 *.log
 npm-debug.log*
@@ -6,20 +22,23 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+.vite
+.cache
+.vercel
+coverage
 
-node_modules
-dist
-dist-ssr
-*.local
+# Raw oversized source screen recordings (runtime MP4s live in public/videos/projects/)
+src/assets/Project/**/*.mov
+*.mov
 
-# Editor directories and files
+# Editor and OS files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-node_modules

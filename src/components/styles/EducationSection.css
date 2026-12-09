@@ -1,0 +1,493 @@
+.credentials-section {
+  position: relative;
+  width: 100%;
+  padding: clamp(72px, 8vh, 108px) 0 clamp(56px, 7vh, 88px);
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.credentials-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 6vw, 68px);
+}
+
+.credentials-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 30px);
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.credentials-subsection--pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.credentials-subsection--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.credentials-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+}
+
+.credentials-header h2 {
+  margin: 0;
+  font-size: clamp(36px, 4.4vw, 60px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.credentials-header h2 span {
+  color: var(--accentColor);
+}
+
+.credentials-subheading {
+  margin: 0;
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #eae5ec;
+}
+
+.credentials-subtitle {
+  margin: 0;
+  font-size: clamp(14.5px, 1.05vw, 15.5px);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(234, 229, 236, 0.72);
+}
+
+/* Education Timeline (line stops cleanly at final node) */
+.edu-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-left: 34px;
+}
+
+.edu-timeline-item {
+  position: relative;
+  min-width: 0;
+}
+
+.edu-timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 34px;
+  bottom: -52px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--accentColor) 0%,
+    rgba(194, 164, 255, 0.28) 100%
+  );
+}
+
+.edu-timeline-node {
+  position: absolute;
+  left: -34px;
+  top: 26px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--backgroundColor);
+  border: 2px solid var(--accentColor);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.edu-timeline-node::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--accentColor);
+}
+
+/* Card Grid for Certifications & Achievements */
+.credentials-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.credential-card {
+  border: 1px solid #2b2733;
+  border-left: 2px solid rgba(194, 164, 255, 0.55);
+  border-radius: 12px;
+  padding: clamp(20px, 2.4vw, 28px);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  transition: border-color 0.22s ease, background-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.credential-card:hover {
+  border-color: rgba(194, 164, 255, 0.45);
+  border-left-color: var(--accentColor);
+  background: rgba(194, 164, 255, 0.035);
+  transform: translateY(-2px);
+}
+
+.credential-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.credential-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.credential-logo-box {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(194, 164, 255, 0.28);
+  background: #131018;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.credential-card:hover .credential-logo-box {
+  border-color: rgba(194, 164, 255, 0.55);
+}
+
+.credential-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.credential-logo-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: var(--accentColor);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.credential-logo-fallback span {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.credential-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.credential-heading-group h4 {
+  margin: 0;
+  font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 600;
+  line-height: 1.28;
+  color: #eae5ec;
+  overflow-wrap: anywhere;
+}
+
+.credential-specialization {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--accentColor);
+}
+
+.credential-org {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: rgba(234, 229, 236, 0.85);
+}
+
+.credential-project-name {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accentColor);
+}
+
+.credential-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.credential-duration,
+.credential-location,
+.credential-pill,
+.credential-achievement-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+.credential-duration {
+  color: rgba(234, 229, 236, 0.88);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(234, 229, 236, 0.16);
+  white-space: nowrap;
+}
+
+.credential-location {
+  color: rgba(234, 229, 236, 0.72);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.credential-pill {
+  color: rgba(234, 229, 236, 0.78);
+  background: rgba(194, 164, 255, 0.06);
+  border: 1px solid rgba(194, 164, 255, 0.25);
+}
+
+.credential-achievement-badge {
+  color: var(--accentColor);
+  background: rgba(194, 164, 255, 0.1);
+  border: 1px solid rgba(194, 164, 255, 0.4);
+  font-weight: 600;
+}
+
+.credential-desc {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(234, 229, 236, 0.82);
+}
+
+.credential-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.credential-tag {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(194, 164, 255, 0.32);
+  color: var(--accentColor);
+  background: rgba(194, 164, 255, 0.06);
+}
+
+.credential-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.credential-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(194, 164, 255, 0.42);
+  background: rgba(194, 164, 255, 0.08);
+  color: var(--accentColor);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.2s ease;
+}
+
+.credential-link--primary {
+  background: var(--accentColor);
+  color: #0b080c;
+  border-color: var(--accentColor);
+  font-weight: 600;
+}
+
+.credential-link:hover {
+  background: var(--accentColor);
+  color: #0b080c;
+  border-color: var(--accentColor);
+  transform: translateY(-1px);
+}
+
+.credential-link--primary:hover {
+  opacity: 0.9;
+}
+
+.credential-link svg {
+  transition: transform 0.2s ease;
+}
+
+.credential-link:hover svg {
+  transform: translate(1px, -1px);
+}
+
+.credential-link:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 3px;
+}
+
+/* Tablet breakpoint (override App.css 500px cap) */
+@media only screen and (max-width: 1024px) {
+  .credentials-section.section-container {
+    width: min(1040px, calc(100% - 110px));
+    max-width: none;
+  }
+
+  .credential-meta {
+    align-items: flex-start;
+  }
+}
+
+@media only screen and (max-width: 899px) {
+  .credentials-section.section-container {
+    width: min(1040px, calc(100% - 48px));
+  }
+}
+
+/* Mobile breakpoint (320px - 767px) */
+@media only screen and (max-width: 767px) {
+  .credentials-section {
+    padding: 56px 0 48px;
+  }
+
+  .credentials-section.section-container {
+    width: calc(100% - 28px);
+  }
+
+  .edu-timeline {
+    padding-left: 22px;
+    gap: 18px;
+  }
+
+  .edu-timeline-item:not(:last-child)::before {
+    left: -18px;
+    top: 26px;
+    bottom: -40px;
+  }
+
+  .edu-timeline-node {
+    left: -22px;
+    top: 20px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .edu-timeline-node::after {
+    inset: 2px;
+  }
+
+  .credential-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .credential-identity {
+    flex: 1 1 100%;
+    gap: 12px;
+  }
+
+  .credential-logo-box {
+    width: 42px;
+    height: 42px;
+  }
+
+  .credential-duration {
+    white-space: normal;
+  }
+
+  .credential-link {
+    min-height: 44px;
+    flex: 1 1 auto;
+  }
+}
+
+@media only screen and (max-width: 375px) {
+  .credentials-header h2 {
+    font-size: 32px;
+  }
+
+  .credentials-subheading {
+    font-size: 24px;
+  }
+
+  .credential-card {
+    padding: 14px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .credential-card:hover,
+  .credential-link:hover,
+  .credential-link:hover svg {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credentials-subsection,
+  .credential-card,
+  .credential-logo-box,
+  .credential-link,
+  .credential-link svg {
+    transition: none;
+  }
+
+  .credentials-subsection--pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  .credential-card:hover,
+  .credential-link:hover,
+  .credential-link:hover svg {
+    transform: none;
+  }
+}

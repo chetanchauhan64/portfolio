@@ -1,0 +1,43 @@
+.cursor-main {
+  --size: 0px;
+  position: fixed;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50px;
+  pointer-events: none;
+  z-index: 99;
+  background-color: #e6c3ff;
+  box-shadow: 0px 0px 24px 0px rgba(175, 131, 255, 0.7);
+  mix-blend-mode: difference;
+  will-change: transform;
+  transition: width 0.25s ease-out, height 0.25s ease-out,
+    top 0.25s ease-out, left 0.25s ease-out;
+}
+
+.cursor-icons {
+  top: 10px;
+  left: 10px;
+  height: calc(var(--cursorH) - 20px);
+}
+
+.cursor-disable {
+  --size: 0px;
+}
+
+@media only screen and (min-width: 600px) and (pointer: fine) and (hover: hover) {
+  .cursor-main {
+    --size: 46px;
+  }
+
+  .cursor-disable {
+    --size: 0px;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-main {
+    display: none;
+  }
+}

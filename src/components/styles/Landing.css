@@ -1,0 +1,338 @@
+.landing-section {
+  width: 100%;
+  max-width: var(--cMaxWidth);
+  margin: auto;
+  position: relative;
+  min-height: var(--vh);
+  padding: 86px 0 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.landing-container {
+  width: var(--cWidth);
+  margin: 0 auto;
+  position: relative;
+  max-width: var(--cMaxWidth);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 15;
+}
+
+.landing-circle1 {
+  top: 0%;
+  left: 0%;
+  z-index: 15;
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  background-color: #fb8dff;
+  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.55);
+  filter: blur(60px);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  animation: loadingCircle 8s linear infinite;
+}
+
+.nav-fade {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 120px;
+  background-image: linear-gradient(
+    0deg,
+    transparent,
+    var(--backgroundColor) 70%
+  );
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  left: 0;
+}
+
+@keyframes loadingCircle {
+  0% {
+    transform: translate(-95%, -75%) rotateZ(0deg);
+  }
+  100% {
+    transform: translate(-95%, -75%) rotateZ(360deg);
+  }
+}
+
+.landing-circle2 {
+  top: 50%;
+  right: 0%;
+  transform: translate(calc(100% - 2px), -50%);
+  z-index: 9;
+  position: fixed;
+  display: none;
+  width: 280px;
+  height: 280px;
+  background-color: #fb8dff;
+  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.55);
+  filter: blur(50px);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  animation: loadingCircle2 8s linear infinite;
+}
+
+@keyframes loadingCircle2 {
+  100% {
+    transform: translate(calc(100% - 2px), -50%) rotate(360deg);
+  }
+}
+
+.character-rim {
+  position: absolute;
+  width: min(380px, 75vw);
+  height: min(380px, 75vw);
+  z-index: 1;
+  background-color: #f59bf8;
+  box-shadow: inset 66px 35px 85px 0px rgba(85, 0, 255, 0.6);
+  filter: blur(50px);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 100%) scale(1.2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.character-model {
+  position: relative;
+  width: 100%;
+  height: clamp(230px, 34svh, 360px);
+  max-width: 1920px;
+  max-height: 1080px;
+  margin: 0 auto;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.character-model canvas {
+  position: relative;
+  pointer-events: none;
+  z-index: 2;
+  display: block;
+}
+
+.character-hover {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.character-webgl-fallback {
+  position: absolute;
+  inset: 12% 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(194, 164, 255, 0.22) 0%,
+    rgba(127, 64, 255, 0.08) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+/* Intro & Heading */
+.landing-intro {
+  position: relative;
+  z-index: 15;
+}
+
+.landing-greeting {
+  margin: 0 0 8px;
+  color: var(--accentColor);
+  font-size: clamp(13px, 1.3vw, 20px);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.landing-intro h1 {
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-size: clamp(34px, 4vw, 60px);
+  line-height: 1.05;
+  font-weight: 600;
+  font-family: "Geist", sans-serif;
+  color: #eae5ec;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.landing-intro h1 span {
+  color: #ffffff;
+}
+
+/* Role Rotator, Description & CTAs */
+.landing-info {
+  position: relative;
+  z-index: 15;
+  max-width: 560px;
+}
+
+.landing-role-rotator {
+  margin: 0;
+  display: grid;
+  grid-template-areas: "role";
+  align-items: center;
+  min-height: 2.5em;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  font-family: "Geist", sans-serif;
+  font-size: clamp(22px, 2.2vw, 34px);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--accentColor);
+  letter-spacing: -0.01em;
+}
+
+.landing-role-item {
+  grid-area: role;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+
+.landing-role-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media screen and (min-width: 500px) {
+  .landing-circle2 {
+    display: block;
+  }
+}
+
+/* Desktop split layout around centered 3D character */
+@media screen and (min-width: 1025px) {
+  .landing-section {
+    display: block;
+    height: var(--vh);
+    min-height: 640px;
+    padding: 0;
+  }
+
+  .landing-container {
+    height: 100%;
+    display: block;
+  }
+
+  .character-model {
+    height: 100vh;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    transform: none;
+    z-index: 4;
+    position: fixed;
+    pointer-events: none;
+  }
+
+  .character-hover {
+    width: 280px;
+    height: 280px;
+  }
+
+  .landing-intro {
+    position: absolute;
+    top: 50%;
+    left: auto;
+    right: 67%;
+    max-width: 32%;
+    transform: translateY(-50%);
+  }
+
+  .landing-info {
+    position: absolute;
+    top: 51%;
+    left: 66%;
+    right: auto;
+    max-width: min(33%, 460px);
+    transform: translateY(-50%);
+    text-align: left;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .landing-intro {
+    right: 68%;
+    max-width: 31%;
+  }
+
+  .landing-info {
+    left: 67%;
+    max-width: min(32%, 470px);
+  }
+}
+
+/* Compact short laptop height adjustments */
+@media screen and (min-width: 1025px) and (max-height: 760px) {
+  .landing-intro h1 {
+    font-size: clamp(32px, 3.4vw, 48px);
+  }
+
+  .landing-role-rotator {
+    font-size: clamp(19px, 1.85vw, 27px);
+  }
+
+  .landing-availability {
+    margin-bottom: 8px;
+  }
+
+  .landing-desc {
+    margin: 8px 0 6px;
+  }
+
+  .landing-tech-line {
+    margin-bottom: 14px;
+  }
+}
+
+@media screen and (max-width: 499px) {
+  .landing-section {
+    padding-top: 112px;
+  }
+}
+
+/* Mobile landscape optimization */
+@media screen and (max-width: 920px) and (max-height: 520px) {
+  .landing-section {
+    padding-top: 70px;
+    min-height: auto;
+  }
+
+  .character-model {
+    height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-circle1,
+  .landing-circle2 {
+    animation: none;
+  }
+
+  .landing-role-item {
+    transition: none;
+  }
+}
