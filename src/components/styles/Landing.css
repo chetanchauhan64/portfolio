@@ -317,6 +317,15 @@
     gap: 12px;
   }
 
+  .landing-role-item {
+    transition-duration: 0.16s;
+  }
+
+  .landing-role-item.is-active {
+    transition-duration: 0.29s;
+    transition-delay: 0.16s;
+  }
+
   .landing-circle1 {
     position: absolute;
     z-index: 0;

@@ -144,6 +144,13 @@ section[id] {
   }
 }
 
+@media screen and (max-width: 1024px) {
+  :root {
+    /* ScrollTrigger temporarily resets scroll during mobile layout refreshes. */
+    scroll-behavior: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
