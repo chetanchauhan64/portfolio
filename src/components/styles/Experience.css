@@ -1,7 +1,7 @@
 .experience-section {
   position: relative;
   width: 100%;
-  padding: clamp(72px, 8vh, 112px) 0 clamp(60px, 7vh, 96px);
+  padding: clamp(104px, 11.5vh, 124px) 0 clamp(60px, 7vh, 96px);
   margin: 0 auto;
   box-sizing: border-box;
   overflow-x: clip;

@@ -81,7 +81,7 @@ const Work = () => {
       try {
         const canTryHorizontal =
           window.innerWidth >= 1025 &&
-          window.innerHeight >= 800 &&
+          window.innerHeight >= 680 &&
           !motionMedia.matches;
 
         destroyWorkPin();
@@ -183,7 +183,7 @@ const Work = () => {
     let resizeObserver: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined") {
       resizeObserver = new ResizeObserver(() => {
-        if (isDisposed || isSyncing || isStRefreshing) return;
+        if (isDisposed || isSyncing) return;
 
         const curW = Math.round(containerEl.clientWidth);
         const curH = Math.round(containerEl.offsetHeight);
@@ -195,6 +195,15 @@ const Work = () => {
           Math.abs(curH - lastContainerH) > 1 ||
           Math.abs(curFlexW - lastFlexScrollW) > 1;
         const upstreamChanged = Math.abs(curUpstreamH - lastUpstreamH) > 2;
+
+        if (isStRefreshing) {
+          if (workDimensionsChanged) {
+            scheduleFullSync(120);
+          } else if (upstreamChanged) {
+            scheduleUpstreamRefresh();
+          }
+          return;
+        }
 
         if (workDimensionsChanged) {
           scheduleFullSync(120);
