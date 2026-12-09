@@ -1,4 +1,11 @@
-import { memo, PropsWithChildren, useEffect, useMemo, useState } from "react";
+import {
+  memo,
+  PropsWithChildren,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import Loading from "../components/Loading";
 import { LoadingContext, LoadingType } from "./LoadingContext";
 
@@ -12,7 +19,12 @@ MainContentShell.displayName = "MainContentShell";
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
   const [isLoading, setIsLoading] = useState(true);
-  const [loading, setLoading] = useState(0);
+  const [loading, setLoadingState] = useState(0);
+
+  const setLoading = useCallback((value: number) => {
+    const clamped = Math.max(0, Math.min(100, value));
+    setLoadingState((prev) => (clamped > prev ? clamped : prev));
+  }, []);
 
   useEffect(() => {
     if (!isLoading) return;
@@ -21,7 +33,7 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
     }, 4500);
 
     return () => clearTimeout(safetyTimer);
-  }, [isLoading]);
+  }, [isLoading, setLoading]);
 
   const value = useMemo<LoadingType>(
     () => ({
@@ -29,7 +41,7 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
       setIsLoading,
       setLoading,
     }),
-    [isLoading]
+    [isLoading, setLoading]
   );
 
   return (

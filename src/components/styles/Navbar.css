@@ -89,6 +89,10 @@
 @media only screen and (min-width: 900px) {
   .navbar-connect {
     display: block;
+    position: static;
+    transform: none;
+    margin: 0 auto;
+    white-space: nowrap;
   }
 }
 @media only screen and (min-width: 1200px) {
@@ -96,7 +100,7 @@
     padding: 35px 0px;
   }
   .header ul {
-    column-gap: 80px;
+    column-gap: clamp(32px, 3.8vw, 72px);
     font-size: 16px;
   }
   .navbar-connect {
@@ -105,6 +109,18 @@
   .navbar-brand-logo {
     width: 40px;
     height: 40px;
+  }
+}
+@media only screen and (min-width: 1440px) {
+  .header ul {
+    column-gap: 80px;
+  }
+  .navbar-connect {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
