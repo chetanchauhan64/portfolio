@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://chetan-chauhan.vercel.app/sitemap.xml

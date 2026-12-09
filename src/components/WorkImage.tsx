@@ -188,7 +188,7 @@ const WorkImage = ({
               alt={alt}
               width={1280}
               height={648}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               onError={() => setHasImageError(true)}
             />
