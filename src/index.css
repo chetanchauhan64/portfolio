@@ -19,6 +19,7 @@
   -moz-user-select: none;
   --accentColor: #c2a4ff;
   --backgroundColor: #0b080c;
+  --nav-offset: 108px;
   --vh: 100vh;
   --vh: 100svh;
 }
@@ -112,7 +113,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 108px;
+  scroll-margin-top: var(--nav-offset);
 }
 
 #landingDiv {

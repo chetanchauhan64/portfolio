@@ -4,7 +4,7 @@ import { LuArrowRight, LuSend } from "react-icons/lu";
 import { MdEmail } from "react-icons/md";
 import { enabledSocialProfiles } from "../data/contact";
 import { heroProfile } from "../data/profile";
-import { scrollToSection } from "./utils/scrollSmoother";
+import { handleSectionLink } from "./utils/scrollSmoother";
 import ResumeActions from "./ResumeActions";
 import "./styles/Landing.css";
 import "./styles/LandingCTA.css";
@@ -69,16 +69,24 @@ const Landing = ({ children }: PropsWithChildren) => {
     };
   }, []);
 
-  const handleNavigate = (targetHref: string) => {
-    scrollToSection(targetHref);
-  };
-
   return (
     <section
       className="landing-section"
       id="landingDiv"
       aria-label="Hero introduction"
     >
+      {children && (
+        <div className="landing-portrait" aria-hidden="true">
+          {children}
+          <img
+            className="landing-portrait-still"
+            src="/images/character-portrait.webp"
+            alt=""
+            width={322}
+            height={340}
+          />
+        </div>
+      )}
       <div className="landing-container">
         <div className="landing-intro">
           <p className="landing-greeting">{heroProfile.greeting}</p>
@@ -118,24 +126,24 @@ const Landing = ({ children }: PropsWithChildren) => {
 
           <div className="landing-cta">
             <div className="landing-cta-primary-row">
-              <button
-                type="button"
+              <a
                 className="cta-primary"
-                onClick={() => handleNavigate("#work")}
+                href="#work"
+                onClick={handleSectionLink}
                 data-cursor="disable"
               >
                 <span>{heroProfile.primaryCtaLabel}</span>
                 <LuArrowRight className="cta-icon" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
+              </a>
+              <a
                 className="cta-hire"
-                onClick={() => handleNavigate("#contact")}
+                href="#contact"
+                onClick={handleSectionLink}
                 data-cursor="disable"
               >
                 <LuSend className="cta-icon" aria-hidden="true" />
                 <span>{heroProfile.hireCtaLabel}</span>
-              </button>
+              </a>
             </div>
             <div className="landing-cta-secondary-row">
               <ResumeActions variant="hero" />
@@ -165,8 +173,6 @@ const Landing = ({ children }: PropsWithChildren) => {
           </nav>
         </div>
       </div>
-
-      {children}
     </section>
   );
 };

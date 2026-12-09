@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
-const setLighting = (scene: THREE.Scene) => {
+const setLighting = (scene: THREE.Scene, rim: HTMLElement | null) => {
   const directionalLight = new THREE.DirectionalLight(0xc7a9ff, 0);
   directionalLight.intensity = 0;
   directionalLight.position.set(-0.47, -0.32, -1);
@@ -18,12 +18,18 @@ const setLighting = (scene: THREE.Scene) => {
   pointLight.castShadow = true;
   scene.add(pointLight);
 
+  let disposed = false;
+  let lightingTimeline: gsap.core.Timeline | undefined;
+  scene.environmentIntensity = 0;
   new RGBELoader()
     .setPath("/models/")
     .load("char_enviorment.hdr", function (texture) {
+      if (disposed) {
+        texture.dispose();
+        return;
+      }
       texture.mapping = THREE.EquirectangularReflectionMapping;
       scene.environment = texture;
-      scene.environmentIntensity = 0;
       scene.environmentRotation.set(5.76, 85.85, 1);
     });
 
@@ -35,28 +41,28 @@ const setLighting = (scene: THREE.Scene) => {
       pointLight.intensity = 0;
     }
   }
-  const duration = 2;
-  const ease = "power2.inOut";
-  function turnOnLights() {
-    gsap.to(scene, {
-      environmentIntensity: 0.64,
-      duration: duration,
-      ease: ease,
+  function turnOnLights(onComplete: () => void) {
+    const isMobile = window.innerWidth <= 1024;
+    lightingTimeline = gsap.timeline({
+      defaults: { duration: isMobile ? 0.45 : 2, ease: "power2.inOut" },
+      onComplete,
     });
-    gsap.to(directionalLight, {
-      intensity: 1,
-      duration: duration,
-      ease: ease,
-    });
-    gsap.to(".character-rim", {
-      y: "55%",
-      opacity: 1,
-      delay: 0.2,
-      duration: 2,
-    });
+    lightingTimeline
+      .to(scene, { environmentIntensity: 0.64 }, 0)
+      .to(directionalLight, { intensity: 1 }, 0);
+    if (!isMobile && rim) {
+      lightingTimeline.to(rim, { y: "55%", opacity: 1 }, 0.2);
+    }
   }
 
-  return { setPointLight, turnOnLights };
+  function dispose() {
+    disposed = true;
+    lightingTimeline?.kill();
+    scene.environment?.dispose();
+    scene.environment = null;
+  }
+
+  return { setPointLight, turnOnLights, dispose };
 };
 
 export default setLighting;

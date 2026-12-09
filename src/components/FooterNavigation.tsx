@@ -1,35 +1,8 @@
-import { MouseEvent } from "react";
 import { MdArrowOutward } from "react-icons/md";
 import { footerQuickLinks } from "../data/contact";
-import { getSmootherInstance } from "./utils/scrollSmoother";
+import { handleSectionLink } from "./utils/scrollSmoother";
 
 const FooterNavigation = () => {
-  const handleSectionClick = (
-    e: MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const smoother = getSmootherInstance();
-    if (window.innerWidth > 1024 && smoother) {
-      e.preventDefault();
-      smoother.scrollTo(href, !prefersReducedMotion, "top top");
-      return;
-    }
-
-    const targetId = href.replace("#", "");
-    const targetEl = document.getElementById(targetId);
-    if (targetEl) {
-      e.preventDefault();
-      targetEl.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "start",
-      });
-    }
-  };
-
   return (
     <nav className="footer-nav" aria-label="Quick Links">
       <h4 className="footer-col-title">Quick Links</h4>
@@ -51,7 +24,7 @@ const FooterNavigation = () => {
             ) : (
               <a
                 href={item.href}
-                onClick={(e) => handleSectionClick(e, item.href)}
+                onClick={handleSectionLink}
                 data-cursor="disable"
                 className="footer-nav-link"
               >

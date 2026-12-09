@@ -187,6 +187,11 @@
   color: var(--accentColor);
 }
 
+.contact-email-row .contact-card-value-link {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 .contact-card-value-static {
   font-style: normal;
   font-size: 15px;

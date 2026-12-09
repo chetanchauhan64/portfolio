@@ -1,4 +1,5 @@
-import { ScrollSmoother } from "gsap/ScrollSmoother";
+import type { ScrollSmoother } from "gsap/ScrollSmoother";
+import type { MouseEvent } from "react";
 
 let smootherInstance: ScrollSmoother | null = null;
 
@@ -8,34 +9,46 @@ export const setSmootherInstance = (instance: ScrollSmoother | null) => {
 
 export const getSmootherInstance = () => smootherInstance;
 
-export const scrollToSection = (href: string) => {
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+const getScrollTarget = (target: HTMLElement) =>
+  target.id === "work" && target.parentElement?.classList.contains("pin-spacer")
+    ? target.parentElement
+    : target;
 
-  const targetId = href.replace(/^#/, "");
-  const targetEl = document.getElementById(targetId);
+export const scrollToInitialSection = (hash: string) => {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
 
-  const smoother = getSmootherInstance();
-  if (smoother && smoother.paused()) {
-    smoother.paused(false);
-  }
-
-  if (window.innerWidth > 1024 && smoother && targetEl) {
-    const scrollTarget =
-      targetId === "work" &&
-      targetEl.parentElement?.classList.contains("pin-spacer")
-        ? targetEl.parentElement
-        : targetEl;
-
-    smoother.scrollTo(scrollTarget, !prefersReducedMotion, "top top");
+  if (smootherInstance) {
+    smootherInstance.scrollTo(getScrollTarget(target), false, "top top");
     return;
   }
 
-  if (targetEl) {
-    targetEl.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-      block: "start",
-    });
+  target.scrollIntoView({ behavior: "instant", block: "start" });
+};
+
+export const handleSectionLink = (event: MouseEvent<HTMLAnchorElement>) => {
+  if (
+    !smootherInstance ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
   }
+
+  const targetId = event.currentTarget.hash.slice(1);
+  const target = document.getElementById(targetId);
+  if (!target) return;
+
+  event.preventDefault();
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  smootherInstance.scrollTo(
+    getScrollTarget(target),
+    !prefersReducedMotion,
+    "top top"
+  );
 };

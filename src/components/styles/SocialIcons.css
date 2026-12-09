@@ -67,6 +67,11 @@
   transform-origin: left bottom;
   transform: translateX(100%) rotateZ(-90deg);
 }
+@media only screen and (max-width: 1024px) {
+  .icons-section {
+    display: none;
+  }
+}
 .resume-button:hover {
   color: #fff;
 }

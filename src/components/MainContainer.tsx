@@ -13,6 +13,7 @@ import WhyHireMe from "./WhyHireMe";
 import TechnicalSkills from "./TechnicalSkills";
 import setSplitText from "./utils/splitText";
 import { setSectionTransitions } from "./utils/GsapScroll";
+import { scrollToInitialSection } from "./utils/scrollSmoother";
 
 const MainContainer = ({ children }: PropsWithChildren) => {
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
@@ -22,6 +23,15 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   useEffect(() => {
     setSplitText();
     let cleanupTransitions = setSectionTransitions();
+
+    const initialHash = window.location.hash;
+    const initialScroll = initialHash
+      ? requestAnimationFrame(() => {
+          if (window.location.hash === initialHash) {
+            scrollToInitialSection(initialHash);
+          }
+        })
+      : undefined;
 
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     let syncTimer: ReturnType<typeof setTimeout> | undefined;
@@ -51,6 +61,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     window.addEventListener("portfolio:work-layout-sync", onWorkLayoutSync);
     window.addEventListener("resize", resizeHandler, { passive: true });
     return () => {
+      if (initialScroll !== undefined) cancelAnimationFrame(initialScroll);
       clearTimeout(resizeTimer);
       clearTimeout(syncTimer);
       window.removeEventListener(
@@ -65,7 +76,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   return (
     <div className="container-main">
       <Cursor />
-      <Navbar />
+      <Navbar isDesktopView={isDesktopView} />
       <SocialIcons />
       {isDesktopView && children}
       <div id="smooth-wrapper">

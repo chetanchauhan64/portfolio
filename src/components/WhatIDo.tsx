@@ -1,8 +1,8 @@
-import { MouseEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuArrowUpRight, LuChevronDown, LuMail } from "react-icons/lu";
 import { contactConfig } from "../data/contact";
 import { DEFAULT_WHAT_I_DO_ID, whatIDoServices } from "../data/whatIDo";
-import { getSmootherInstance } from "./utils/scrollSmoother";
+import { handleSectionLink } from "./utils/scrollSmoother";
 import "./styles/WhatIDo.css";
 
 const WhatIDo = () => {
@@ -72,32 +72,6 @@ const WhatIDo = () => {
 
   const handleToggle = (id: string) => {
     setActiveId((prev) => (prev === id ? "" : id));
-  };
-
-  const handleNavigateToContact = (
-    e: MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const smoother = getSmootherInstance();
-    if (window.innerWidth > 1024 && smoother) {
-      e.preventDefault();
-      smoother.scrollTo(href, !prefersReducedMotion, "top top");
-      return;
-    }
-
-    const targetId = href.replace("#", "");
-    const targetEl = document.getElementById(targetId);
-    if (targetEl) {
-      e.preventDefault();
-      targetEl.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "start",
-      });
-    }
   };
 
   return (
@@ -196,12 +170,7 @@ const WhatIDo = () => {
                         <div className="what-cta-row">
                           <a
                             href={service.cta.targetHref}
-                            onClick={(e) =>
-                              handleNavigateToContact(
-                                e,
-                                service.cta!.targetHref
-                              )
-                            }
+                            onClick={handleSectionLink}
                             className="what-cta-primary"
                             data-cursor="disable"
                             tabIndex={isExpanded ? 0 : -1}

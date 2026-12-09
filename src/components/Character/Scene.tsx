@@ -17,15 +17,19 @@ import { cleanupCharTimeline } from "../../components/utils/GsapScroll";
 const Scene = () => {
   const canvasDiv = useRef<HTMLDivElement | null>(null);
   const hoverDivRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef(new THREE.Scene());
   const { setLoading } = useLoading();
-  const [webGLUnavailable, setWebGLUnavailable] = useState(false);
+  const [characterStatus, setCharacterStatus] = useState<
+    "loading" | "ready" | "unavailable"
+  >("loading");
 
   useEffect(() => {
     const containerEl = canvasDiv.current;
     if (!containerEl) return;
 
     let isDisposed = false;
+    let isContextLost = false;
+    let hasLitCharacter = false;
+    let hasRenderedPortrait = false;
     let rafId: number | null = null;
     let isTabHidden = document.hidden;
     let isCanvasInView = true;
@@ -37,7 +41,7 @@ const Scene = () => {
     const rect = containerEl.getBoundingClientRect();
     const width = Math.max(rect.width, 1);
     const height = Math.max(rect.height, 1);
-    const scene = sceneRef.current;
+    const scene = new THREE.Scene();
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -47,9 +51,7 @@ const Scene = () => {
         powerPreference: "high-performance",
       });
     } catch {
-      const whatBoxIn = document.querySelector<HTMLElement>(".what-box-in");
-      if (whatBoxIn) whatBoxIn.style.display = "flex";
-      setWebGLUnavailable(true);
+      setCharacterStatus("unavailable");
       setLoading(100);
       return;
     }
@@ -71,7 +73,10 @@ const Scene = () => {
     let mixer: THREE.AnimationMixer | null = null;
     const clock = new THREE.Clock();
 
-    const light = setLighting(scene);
+    const light = setLighting(
+      scene,
+      containerEl.querySelector(".character-rim")
+    );
     const progress = setProgress((value) => {
       if (!isDisposed) setLoading(value);
     });
@@ -79,19 +84,30 @@ const Scene = () => {
 
     const onResize = () => {
       if (loadedCharacter && !isDisposed) {
-        handleResize(renderer, camera, canvasDiv, loadedCharacter);
+        handleResize(renderer, camera, containerEl, loadedCharacter);
       }
     };
 
     const onContextLost = (event: Event) => {
       event.preventDefault();
+      isContextLost = true;
+      hasRenderedPortrait = false;
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;
       }
-      setWebGLUnavailable(true);
+      setCharacterStatus("unavailable");
+    };
+    const onContextRestored = () => {
+      isContextLost = false;
+      checkInView();
+      scheduleNextFrame();
     };
     renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+    renderer.domElement.addEventListener(
+      "webglcontextrestored",
+      onContextRestored
+    );
 
     loadCharacter()
       .then((gltf) => {
@@ -104,6 +120,7 @@ const Scene = () => {
         mixer = animations.mixer;
         loadedCharacter = gltf.scene;
         scene.add(loadedCharacter);
+        onResize();
         headBone = loadedCharacter.getObjectByName("spine006") || null;
         screenLight = loadedCharacter.getObjectByName("screenlight") || null;
 
@@ -111,7 +128,9 @@ const Scene = () => {
           if (isDisposed) return;
           introTimer = setTimeout(() => {
             if (isDisposed) return;
-            light.turnOnLights();
+            light.turnOnLights(() => {
+              hasLitCharacter = true;
+            });
             animations.startIntro();
           }, 350);
         });
@@ -120,10 +139,8 @@ const Scene = () => {
       })
       .catch(() => {
         if (!isDisposed) {
-          const whatBoxIn = document.querySelector<HTMLElement>(".what-box-in");
-          if (whatBoxIn) whatBoxIn.style.display = "flex";
           progress.clear();
-          setWebGLUnavailable(true);
+          setCharacterStatus("unavailable");
         }
       });
 
@@ -176,7 +193,13 @@ const Scene = () => {
     };
 
     const scheduleNextFrame = () => {
-      if (isDisposed || isTabHidden || !isCanvasInView || rafId !== null) {
+      if (
+        isDisposed ||
+        isContextLost ||
+        isTabHidden ||
+        !isCanvasInView ||
+        rafId !== null
+      ) {
         return;
       }
       clock.getDelta();
@@ -185,7 +208,7 @@ const Scene = () => {
 
     const animate = () => {
       rafId = null;
-      if (isDisposed || isTabHidden) return;
+      if (isDisposed || isContextLost || isTabHidden) return;
 
       checkInView();
       if (!isCanvasInView) return;
@@ -207,6 +230,10 @@ const Scene = () => {
         mixer.update(delta);
       }
       renderer.render(scene, camera);
+      if (hasLitCharacter && scene.environment && !hasRenderedPortrait) {
+        hasRenderedPortrait = true;
+        setCharacterStatus("ready");
+      }
 
       if (!isDisposed && !isTabHidden && isCanvasInView) {
         rafId = requestAnimationFrame(animate);
@@ -249,6 +276,7 @@ const Scene = () => {
       progress.clear();
       hoverCleanup?.();
       cleanupCharTimeline();
+      light.dispose();
 
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
@@ -259,6 +287,10 @@ const Scene = () => {
         landingDiv.removeEventListener("touchend", onTouchEnd);
       }
       renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+      renderer.domElement.removeEventListener(
+        "webglcontextrestored",
+        onContextRestored
+      );
 
       scene.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
@@ -281,11 +313,14 @@ const Scene = () => {
   }, [setLoading]);
 
   return (
-    <div className="character-container" aria-hidden="true">
+    <div
+      className={`character-container${characterStatus === "ready" ? " is-ready" : ""}`}
+      aria-hidden="true"
+    >
       <div className="character-model" ref={canvasDiv}>
         <div className="character-rim"></div>
         <div className="character-hover" ref={hoverDivRef}></div>
-        {webGLUnavailable && (
+        {characterStatus === "unavailable" && (
           <div className="character-webgl-fallback" aria-hidden="true" />
         )}
       </div>

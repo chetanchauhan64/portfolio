@@ -5,13 +5,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contactConfig } from "../data/contact";
 import BrandLogo from "./BrandLogo";
 import HoverLinks from "./HoverLinks";
-import { scrollToSection, setSmootherInstance } from "./utils/scrollSmoother";
+import { handleSectionLink, setSmootherInstance } from "./utils/scrollSmoother";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 
-const Navbar = () => {
+const Navbar = ({ isDesktopView }: { isDesktopView: boolean }) => {
   useEffect(() => {
+    if (!isDesktopView) return;
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -38,34 +40,12 @@ const Navbar = () => {
     });
 
     setSmootherInstance(smoother);
-    smoother.scrollTop(0);
-    smoother.paused(true);
-
-    const links = document.querySelectorAll<HTMLAnchorElement>(
-      ".header a[data-href]"
-    );
-
-    const handleNavClick = (e: Event) => {
-      const target = e.currentTarget as HTMLAnchorElement;
-      const section = target.getAttribute("data-href");
-      if (section) {
-        e.preventDefault();
-        scrollToSection(section);
-      }
-    };
-
-    links.forEach((elem) => {
-      elem.addEventListener("click", handleNavClick);
-    });
 
     return () => {
-      links.forEach((elem) => {
-        elem.removeEventListener("click", handleNavClick);
-      });
       setSmootherInstance(null);
       smoother.kill();
     };
-  }, []);
+  }, [isDesktopView]);
 
   return (
     <>
@@ -76,7 +56,7 @@ const Navbar = () => {
       <header className="header">
         <a
           href="#landingDiv"
-          data-href="#landingDiv"
+          onClick={handleSectionLink}
           className="navbar-title"
           data-cursor="disable"
           aria-label="Chetan Chauhan — Home"
@@ -94,22 +74,22 @@ const Navbar = () => {
         <nav aria-label="Primary navigation">
           <ul>
             <li>
-              <a data-href="#about" href="#about">
+              <a href="#about" onClick={handleSectionLink}>
                 <HoverLinks text="ABOUT" />
               </a>
             </li>
             <li>
-              <a data-href="#work" href="#work">
+              <a href="#work" onClick={handleSectionLink}>
                 <HoverLinks text="WORK" />
               </a>
             </li>
             <li>
-              <a data-href="#experience" href="#experience">
+              <a href="#experience" onClick={handleSectionLink}>
                 <HoverLinks text="EXPERIENCE" />
               </a>
             </li>
             <li>
-              <a data-href="#contact" href="#contact">
+              <a href="#contact" onClick={handleSectionLink}>
                 <HoverLinks text="CONTACT" />
               </a>
             </li>

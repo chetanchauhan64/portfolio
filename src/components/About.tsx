@@ -1,15 +1,9 @@
-import { MouseEvent } from "react";
 import { LuArrowRight, LuArrowUpRight } from "react-icons/lu";
 import { aboutProfile } from "../data/profile";
-import { scrollToSection } from "./utils/scrollSmoother";
+import { handleSectionLink } from "./utils/scrollSmoother";
 import "./styles/About.css";
 
 const About = () => {
-  const handleCtaClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    scrollToSection(href);
-  };
-
   return (
     <section
       className="about-section section-container"
@@ -59,9 +53,7 @@ const About = () => {
             <div className="about-cta-row">
               <a
                 href={aboutProfile.cta.primaryTarget}
-                onClick={(e) =>
-                  handleCtaClick(e, aboutProfile.cta.primaryTarget)
-                }
+                onClick={handleSectionLink}
                 className="about-cta-primary"
                 data-cursor="disable"
               >
@@ -70,9 +62,7 @@ const About = () => {
               </a>
               <a
                 href={aboutProfile.cta.secondaryTarget}
-                onClick={(e) =>
-                  handleCtaClick(e, aboutProfile.cta.secondaryTarget)
-                }
+                onClick={handleSectionLink}
                 className="about-cta-secondary"
                 data-cursor="disable"
               >

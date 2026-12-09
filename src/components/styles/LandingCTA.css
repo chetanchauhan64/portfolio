@@ -86,6 +86,7 @@
 }
 
 .cta-primary:hover {
+  color: #0b080c;
   opacity: 0.9;
   transform: translateY(-1px);
 }
@@ -176,7 +177,7 @@
   outline-offset: 3px;
 }
 
-@media screen and (min-width: 900px) {
+@media screen and (min-width: 1025px) {
   .landing-socials-mobile {
     display: none;
   }
