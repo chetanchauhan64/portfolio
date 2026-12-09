@@ -32,7 +32,17 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
       setLoading(100);
     }, 4500);
 
-    return () => clearTimeout(safetyTimer);
+    // Hard failsafe in case reveal transition stalls or is interrupted on cold loads.
+    const hardExitTimer = setTimeout(() => {
+      document.body.style.overflowY = "";
+      document.documentElement.style.overflowY = "";
+      setIsLoading(false);
+    }, 7500);
+
+    return () => {
+      clearTimeout(safetyTimer);
+      clearTimeout(hardExitTimer);
+    };
   }, [isLoading, setLoading]);
 
   const value = useMemo<LoadingType>(

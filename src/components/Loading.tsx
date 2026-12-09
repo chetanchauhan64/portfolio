@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 import { useLoading } from "../context/LoadingContext";
+import { initialFX } from "./utils/initialFX";
 import "./styles/Loading.css";
 
 const Loading = ({ percent }: { percent: number }) => {
@@ -40,24 +41,18 @@ const Loading = ({ percent }: { percent: number }) => {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let cancelled = false;
-    let exitTimer: ReturnType<typeof setTimeout> | undefined;
-
-    import("./utils/initialFX").then((module) => {
-      if (cancelled) return;
-      setClicked(true);
-      exitTimer = setTimeout(
-        () => {
-          if (cancelled) return;
-          module.initialFX?.();
-          setIsLoading(false);
-        },
-        prefersReducedMotion ? 0 : 420
-      );
-    });
+    setClicked(true);
+    const exitTimer = setTimeout(
+      () => {
+        document.body.style.overflowY = "";
+        document.documentElement.style.overflowY = "";
+        initialFX();
+        setIsLoading(false);
+      },
+      prefersReducedMotion ? 0 : 420
+    );
 
     return () => {
-      cancelled = true;
       clearTimeout(exitTimer);
     };
   }, [isLoaded, setIsLoading]);
