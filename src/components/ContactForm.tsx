@@ -1,23 +1,31 @@
-import { FormEvent, useState } from "react";
-import { MdArrowOutward } from "react-icons/md";
-import { LuMail } from "react-icons/lu";
+import emailjs, { EmailJSResponseStatus } from "@emailjs/browser";
+import { useRef, useState, type FormEvent } from "react";
+import { LuSend } from "react-icons/lu";
 import { contactConfig } from "../data/contact";
 
 const SUBJECT_OPTIONS = [
   "Job Opportunity",
-  "Internship Opportunity",
+  "Freelance Project",
   "Project Collaboration",
-  "Freelance Inquiry",
-  "General Inquiry",
+  "Professional Networking",
+  "General Enquiry",
+  "Other",
 ] as const;
 
 interface FormErrors {
   name?: string;
   email?: string;
+  subject?: string;
   message?: string;
 }
 
+type SubmissionStatus = "idle" | "sending" | "success" | "error" | "throttled";
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+const emailTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+const emailPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+const SUBMISSION_INTERVAL = 10_000;
 
 const ContactForm = () => {
   const [name, setName] = useState("");
@@ -25,44 +33,75 @@ const ContactForm = () => {
   const [subject, setSubject] = useState<string>(SUBJECT_OPTIONS[0]);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
-  const [openedMailClient, setOpenedMailClient] = useState(false);
+  const [status, setStatus] = useState<SubmissionStatus>("idle");
+  const isSubmitting = useRef(false);
+  const isSending = status === "sending";
 
-  const validate = (): FormErrors => {
-    const nextErrors: FormErrors = {};
-    if (!name.trim()) {
-      nextErrors.name = "Please enter your full name.";
-    }
-    if (!email.trim()) {
-      nextErrors.email = "Please enter your email address.";
-    } else if (!EMAIL_REGEX.test(email.trim())) {
-      nextErrors.email = "Please enter a valid email address.";
-    }
-    if (message.trim().length < 10) {
-      nextErrors.message = "Please enter a brief message (at least 10 characters).";
-    }
-    return nextErrors;
-  };
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isSubmitting.current) return;
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const validationErrors = validate();
+    // This field is left empty by visitors and is never sent to EmailJS.
+    const website = new FormData(event.currentTarget).get("website");
+    if (typeof website === "string" && website.trim()) return;
+
+    const fields = {
+      name: name.trim(),
+      email: email.trim(),
+      subject: subject.trim(),
+      message: message.trim(),
+    };
+    const validationErrors: FormErrors = {};
+    if (!fields.name) {
+      validationErrors.name = "Please enter your full name.";
+    }
+    if (!fields.email) {
+      validationErrors.email = "Please enter your email address.";
+    } else if (!EMAIL_REGEX.test(fields.email)) {
+      validationErrors.email = "Please enter a valid email address.";
+    }
+    if (!SUBJECT_OPTIONS.some((option) => option === fields.subject)) {
+      validationErrors.subject = "Please select a subject.";
+    }
+    if (fields.message.length < 10) {
+      validationErrors.message =
+        "Please enter a brief message (at least 10 characters).";
+    }
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
-      setOpenedMailClient(false);
+      setStatus("idle");
       return;
     }
 
-    const encodedSubject = encodeURIComponent(
-      `[Portfolio] ${subject} — ${name.trim()}`
-    );
-    const encodedBody = encodeURIComponent(
-      `Name: ${name.trim()}\nReply Email: ${email.trim()}\nSubject: ${subject}\n\n${message.trim()}`
-    );
+    if (!emailServiceId || !emailTemplateId || !emailPublicKey) {
+      setStatus("error");
+      return;
+    }
 
-    const mailtoUrl = `mailto:${contactConfig.email}?subject=${encodedSubject}&body=${encodedBody}`;
-    setOpenedMailClient(true);
-    window.location.href = mailtoUrl;
+    isSubmitting.current = true;
+    setStatus("sending");
+
+    try {
+      // The template keeps To Email fixed and uses {{email}} for Reply-To.
+      await emailjs.send(emailServiceId, emailTemplateId, fields, {
+        publicKey: emailPublicKey,
+        limitRate: { id: "portfolio-contact-form", throttle: SUBMISSION_INTERVAL },
+      });
+      setName("");
+      setEmail("");
+      setSubject(SUBJECT_OPTIONS[0]);
+      setMessage("");
+      setStatus("success");
+    } catch (error) {
+      setStatus(
+        error instanceof EmailJSResponseStatus && error.status === 429
+          ? "throttled"
+          : "error"
+      );
+    } finally {
+      isSubmitting.current = false;
+    }
   };
 
   return (
@@ -70,14 +109,25 @@ const ContactForm = () => {
       className="contact-form-card"
       onSubmit={handleSubmit}
       noValidate
-      aria-label="Compose an email message"
+      aria-labelledby="contact-form-heading"
     >
       <div className="contact-form-header">
-        <h3>Compose a Message</h3>
+        <h3 id="contact-form-heading">Let's Connect</h3>
         <p>
-          Fill out the details below to launch your default email app with a
-          pre-filled draft.
+          Have a job opportunity, project idea, or collaboration in mind? I'd
+          love to hear from you.
         </p>
+      </div>
+
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="contact-website">Leave this field empty</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          autoComplete="off"
+          tabIndex={-1}
+        />
       </div>
 
       <div className="contact-form-row">
@@ -90,6 +140,7 @@ const ContactForm = () => {
             autoComplete="name"
             placeholder="Your name"
             value={name}
+            readOnly={isSending}
             onChange={(e) => {
               setName(e.target.value);
               if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
@@ -114,6 +165,7 @@ const ContactForm = () => {
             autoComplete="email"
             placeholder="you@example.com"
             value={email}
+            readOnly={isSending}
             onChange={(e) => {
               setEmail(e.target.value);
               if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
@@ -136,7 +188,14 @@ const ContactForm = () => {
           id="contact-subject"
           name="subject"
           value={subject}
-          onChange={(e) => setSubject(e.target.value)}
+          onChange={(e) => {
+            setSubject(e.target.value);
+            if (errors.subject) setErrors((prev) => ({ ...prev, subject: undefined }));
+          }}
+          aria-invalid={Boolean(errors.subject)}
+          aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+          disabled={isSending}
+          required
         >
           {SUBJECT_OPTIONS.map((option) => (
             <option key={option} value={option}>
@@ -144,6 +203,11 @@ const ContactForm = () => {
             </option>
           ))}
         </select>
+        {errors.subject && (
+          <span id="contact-subject-error" className="contact-field-error" role="alert">
+            {errors.subject}
+          </span>
+        )}
       </div>
 
       <div className="contact-field">
@@ -154,6 +218,7 @@ const ContactForm = () => {
           rows={4}
           placeholder="Tell me about the role, project, or collaboration..."
           value={message}
+          readOnly={isSending}
           onChange={(e) => {
             setMessage(e.target.value);
             if (errors.message) {
@@ -176,28 +241,49 @@ const ContactForm = () => {
           type="submit"
           className="contact-submit-btn"
           data-cursor="disable"
+          disabled={isSending}
         >
-          <LuMail aria-hidden="true" />
-          <span>Open Email App</span>
-          <MdArrowOutward aria-hidden="true" />
+          <LuSend aria-hidden="true" />
+          <span className="contact-submit-label">
+            <span aria-hidden={isSending}>Send Message</span>
+            <span aria-hidden={!isSending}>Sending...</span>
+          </span>
         </button>
 
-        <p className="contact-form-note">
-          Your email client will open to complete and send the message. Direct
-          email fallback:{" "}
-          <a href={`mailto:${contactConfig.email}`} data-cursor="disable">
-            {contactConfig.email}
-          </a>
-          .
-        </p>
-
-        {openedMailClient && (
-          <p className="contact-form-status" role="status" aria-live="polite">
-            Launching your email client with the prepared message draft. If it
-            does not open automatically, email{" "}
-            <a href={`mailto:${contactConfig.email}`}>{contactConfig.email}</a>.
+        <div>
+          <div className="contact-form-feedback" role="status" aria-atomic="true">
+            <p
+              className="contact-form-note"
+              aria-hidden={status !== "idle" && !isSending}
+            >
+              Your message will be delivered directly to my inbox.
+            </p>
+            <p className="contact-form-status" aria-hidden={status !== "success"}>
+              <strong>Message Sent Successfully!</strong>{" "}
+              Thank you for reaching out. I'll get back to you as soon as possible.
+            </p>
+            <p
+              className="contact-form-status contact-form-error"
+              aria-hidden={status !== "error"}
+            >
+              Unable to send your message. Please try again or contact me
+              directly via email.
+            </p>
+            <p
+              className="contact-form-status contact-form-error"
+              aria-hidden={status !== "throttled"}
+            >
+              Please wait a few seconds before sending another message.
+            </p>
+          </div>
+          <p className="contact-form-note">
+            Direct email{" "}
+            <a href={`mailto:${contactConfig.email}`} data-cursor="disable">
+              {contactConfig.email}
+            </a>
+            .
           </p>
-        )}
+        </div>
       </div>
     </form>
   );
